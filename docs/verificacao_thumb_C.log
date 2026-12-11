@@ -1,0 +1,2 @@
+$ /usr/bin/python3 /home/herbert/Documentos/OCLM2/.bbb_thumb_i3u3iwpc/verificar_thumb.py rts.elf --json /home/herbert/Documentos/OCLM2/.bbb_thumb_i3u3iwpc/verificacao_C.json
+THUMB OK: entrada 0x80000001; 100 funcoes Thumb; zero regioes ARM/A32; vetores validos.

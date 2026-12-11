@@ -1,0 +1,152 @@
+{
+  "origem_preservada": "/home/herbert/Documentos/OCLM2/BBB_ETH_organizado",
+  "compilador": "arm-none-eabi-gcc (15:13.2.rel1-2) 13.2.1 20231009",
+  "modo": "Cortex-A8 / Thumb-2 T32 / todas as regioes de codigo do ELF",
+  "ARCH": "-mcpu=cortex-a8 -mfloat-abi=soft -mno-unaligned-access -mthumb",
+  "CFLAGS_que_geraram_Assembly": "-mcpu=cortex-a8 -mfloat-abi=soft -mno-unaligned-access -std=gnu11 -O2 -g -Wall -Wextra -ffreestanding -fno-builtin -fno-tree-loop-distribute-patterns -fno-stack-protector -fno-pie -fcommon -ffunction-sections -fdata-sections -fno-unwind-tables -fno-asynchronous-unwind-tables -fverbose-asm -mthumb -save-temps=obj -fverbose-asm",
+  "link_prefix": [
+    "-mcpu=cortex-a8",
+    "-mfloat-abi=soft",
+    "-mno-unaligned-access",
+    "-nostdlib",
+    "-nostartfiles",
+    "-static",
+    "-Wl,--build-id=none,--gc-sections,-T,linker.ld,-Map,rts.map",
+    "-mthumb"
+  ],
+  "link_suffix": [
+    "-lgcc"
+  ],
+  "objetos_na_ordem_do_link": [
+    "build/startup.o",
+    "build/main.o",
+    "build/platform.o",
+    "build/runtime.o",
+    "build/net_stack.o",
+    "build/eth.o",
+    "build/eth_hwif.o",
+    "build/mdio_min.o",
+    "build/phy_min.o"
+  ],
+  "runtime_externo": "-lgcc; a imagem final foi verificada, inclusive o codigo incorporado da biblioteca",
+  "multilib": "thumb/v7-a/nofp",
+  "app_original_somente_para_referencia": {
+    "bytes": 21312,
+    "sha256": "97c3cfdd5dd27b833ef151a413e7a67662212c0fb5a9e3ca71bd4a21ced0a62d"
+  },
+  "app_thumb_C_sha256": "de1f08ec220d8730b2a713df0f9315ff1e0fab82a5e8d6e067321174cb28f230",
+  "app_thumb_Assembly_sha256": "de1f08ec220d8730b2a713df0f9315ff1e0fab82a5e8d6e067321174cb28f230",
+  "app_thumb_C_e_Assembly_identicos": true,
+  "app_bytes": 15592,
+  "fontes_C_no_projeto_entregue": 0,
+  "teste_em_placa": false,
+  "verificacao_ELF": {
+    "verification": "PASS",
+    "entry": "0x80000001",
+    "arm_regions": 0,
+    "thumb_regions": 96,
+    "thumb_functions": 100,
+    "vectors": [
+      {
+        "address": "0x80000160",
+        "target": "unexpected_exception"
+      },
+      {
+        "address": "0x80000164",
+        "target": "undefined_exception"
+      },
+      {
+        "address": "0x80000168",
+        "target": "unexpected_exception"
+      },
+      {
+        "address": "0x8000016c",
+        "target": "prefetch_abort"
+      },
+      {
+        "address": "0x80000170",
+        "target": "data_abort"
+      },
+      {
+        "address": "0x80000174",
+        "target": "unexpected_exception"
+      },
+      {
+        "address": "0x80000178",
+        "target": "unexpected_exception"
+      },
+      {
+        "address": "0x8000017c",
+        "target": "unexpected_exception"
+      }
+    ],
+    "undefined_symbols": [],
+    "elf_sha256": "399a7d58f17119c405cadfdc5f287e81fa1302eab6b744418f062338e67dd72f",
+    "scope": "Executable regions, mapping symbols, function symbols, entry and vectors; not a hardware test."
+  },
+  "fontes_Assembly": [
+    {
+      "objeto": "startup",
+      "fonte_anterior": "startup.S",
+      "destino": "asm/startup.s",
+      "metodo": "Startup convertido para Thumb-2 e pre-processado",
+      "sha256": "2ba156ea53b867ce30a2f30e240e0cf8194adae63ef810994b6abb6a1e6b39a3"
+    },
+    {
+      "objeto": "main",
+      "fonte_anterior": "main.c",
+      "destino": "asm/main.s",
+      "metodo": "GCC: mesmo C recompilado com -mthumb, demais opcoes preservadas",
+      "sha256": "1975da77c49d7e012faaf6243b44b2dcc40b8d0c3376e3bfe17c800e868ae051"
+    },
+    {
+      "objeto": "platform",
+      "fonte_anterior": "platform.c",
+      "destino": "asm/platform.s",
+      "metodo": "GCC: mesmo C recompilado com -mthumb, demais opcoes preservadas",
+      "sha256": "135160acbe5dca0aa77c021e4f43b4ee80565964d42dc5e982761a3cf5dccab5"
+    },
+    {
+      "objeto": "runtime",
+      "fonte_anterior": "runtime.c",
+      "destino": "asm/runtime.s",
+      "metodo": "GCC: mesmo C recompilado com -mthumb, demais opcoes preservadas",
+      "sha256": "0e1c553fbc63e80d072517f0a6c65e0e10a402d87ed606608c8f7f0913c34f3a"
+    },
+    {
+      "objeto": "net_stack",
+      "fonte_anterior": "net_stack.c",
+      "destino": "asm/net_stack.s",
+      "metodo": "GCC: mesmo C recompilado com -mthumb, demais opcoes preservadas",
+      "sha256": "edd62d053d3d79ea50212962da0cc373d583e823a52f4e1e6eeaf0c40c695489"
+    },
+    {
+      "objeto": "eth",
+      "fonte_anterior": "drivers/eth.s",
+      "destino": "asm/eth.s",
+      "metodo": "Assembly Ethernet manual adaptado para Thumb-2",
+      "sha256": "265f9aef3b00d57b485f4e3652de490316261f700bb878508739a5338639528c"
+    },
+    {
+      "objeto": "eth_hwif",
+      "fonte_anterior": "drivers_C/eth_hwif.c",
+      "destino": "asm/eth_hwif.s",
+      "metodo": "GCC: mesmo C recompilado com -mthumb, demais opcoes preservadas",
+      "sha256": "c06695be93401b707b6f8d204c892d86e6d9e91a8811989aa2925e3560b94a6e"
+    },
+    {
+      "objeto": "mdio_min",
+      "fonte_anterior": "mdio_min.c",
+      "destino": "asm/mdio_min.s",
+      "metodo": "GCC: mesmo C recompilado com -mthumb, demais opcoes preservadas",
+      "sha256": "7c440f6102dad2fd23a7d5dd46bdce68b2693e1ec234fa7e5adc0ba3af7cc12a"
+    },
+    {
+      "objeto": "phy_min",
+      "fonte_anterior": "phy_min.c",
+      "destino": "asm/phy_min.s",
+      "metodo": "GCC: mesmo C recompilado com -mthumb, demais opcoes preservadas",
+      "sha256": "672ddf6c85bc886817d50dba1604730161f2d59e2df398fe1baa68459bfcfd42"
+    }
+  ]
+}

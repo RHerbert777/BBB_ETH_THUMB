@@ -1,0 +1,1 @@
+$ make --no-print-directory -f Makefile -f /home/herbert/Documentos/OCLM2/.bbb_thumb_i3u3iwpc/query.mk CROSS_COMPILE=arm-none-eabi- __bbb_thumb_config__

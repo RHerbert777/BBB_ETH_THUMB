@@ -1,0 +1,2 @@
+$ arm-none-eabi-gcc -mcpu=cortex-a8 -mfloat-abi=soft -mno-unaligned-access -mthumb -print-multi-directory
+thumb/v7-a/nofp

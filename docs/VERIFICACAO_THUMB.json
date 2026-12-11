@@ -1,0 +1,44 @@
+{
+  "verification": "PASS",
+  "entry": "0x80000001",
+  "arm_regions": 0,
+  "thumb_regions": 96,
+  "thumb_functions": 100,
+  "vectors": [
+    {
+      "address": "0x80000160",
+      "target": "unexpected_exception"
+    },
+    {
+      "address": "0x80000164",
+      "target": "undefined_exception"
+    },
+    {
+      "address": "0x80000168",
+      "target": "unexpected_exception"
+    },
+    {
+      "address": "0x8000016c",
+      "target": "prefetch_abort"
+    },
+    {
+      "address": "0x80000170",
+      "target": "data_abort"
+    },
+    {
+      "address": "0x80000174",
+      "target": "unexpected_exception"
+    },
+    {
+      "address": "0x80000178",
+      "target": "unexpected_exception"
+    },
+    {
+      "address": "0x8000017c",
+      "target": "unexpected_exception"
+    }
+  ],
+  "undefined_symbols": [],
+  "elf_sha256": "399a7d58f17119c405cadfdc5f287e81fa1302eab6b744418f062338e67dd72f",
+  "scope": "Executable regions, mapping symbols, function symbols, entry and vectors; not a hardware test."
+}

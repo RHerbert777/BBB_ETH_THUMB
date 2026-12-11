@@ -1,0 +1,20 @@
+$ make --no-print-directory --always-make -j1 CROSS_COMPILE=arm-none-eabi- PYTHON=/usr/bin/python3
+mkdir -p build
+arm-none-eabi-gcc -mcpu=cortex-a8 -mfloat-abi=soft -mno-unaligned-access -mthumb -g  -c asm/startup.s -o build/startup.o
+arm-none-eabi-gcc -mcpu=cortex-a8 -mfloat-abi=soft -mno-unaligned-access -mthumb -g  -c asm/main.s -o build/main.o
+arm-none-eabi-gcc -mcpu=cortex-a8 -mfloat-abi=soft -mno-unaligned-access -mthumb -g  -c asm/platform.s -o build/platform.o
+arm-none-eabi-gcc -mcpu=cortex-a8 -mfloat-abi=soft -mno-unaligned-access -mthumb -g  -c asm/runtime.s -o build/runtime.o
+arm-none-eabi-gcc -mcpu=cortex-a8 -mfloat-abi=soft -mno-unaligned-access -mthumb -g  -c asm/net_stack.s -o build/net_stack.o
+arm-none-eabi-gcc -mcpu=cortex-a8 -mfloat-abi=soft -mno-unaligned-access -mthumb -g  -c asm/eth.s -o build/eth.o
+arm-none-eabi-gcc -mcpu=cortex-a8 -mfloat-abi=soft -mno-unaligned-access -mthumb -g  -c asm/eth_hwif.s -o build/eth_hwif.o
+arm-none-eabi-gcc -mcpu=cortex-a8 -mfloat-abi=soft -mno-unaligned-access -mthumb -g  -c asm/mdio_min.s -o build/mdio_min.o
+arm-none-eabi-gcc -mcpu=cortex-a8 -mfloat-abi=soft -mno-unaligned-access -mthumb -g  -c asm/phy_min.s -o build/phy_min.o
+arm-none-eabi-gcc -mcpu=cortex-a8 -mfloat-abi=soft -mno-unaligned-access -nostdlib -nostartfiles -static -Wl,--build-id=none,--gc-sections,-T,linker.ld,-Map,rts.map -mthumb -o rts.elf build/startup.o build/main.o build/platform.o build/runtime.o build/net_stack.o build/eth.o build/eth_hwif.o build/mdio_min.o build/phy_min.o -lgcc
+/usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/bin/ld: warning: _dvmd_tls.o: missing .note.GNU-stack section implies executable stack
+/usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/bin/ld: NOTE: This behaviour is deprecated and will be removed in a future version of the linker
+/usr/bin/python3 tools/verificar_thumb.py rts.elf --json docs/VERIFICACAO_THUMB.json
+THUMB OK: entrada 0x80000001; 100 funcoes Thumb; zero regioes ARM/A32; vetores validos.
+arm-none-eabi-size rts.elf
+   text	   data	    bss	    dec	    hex	filename
+  15588	      4	 165000	 180592	  2c170	rts.elf
+arm-none-eabi-objcopy -O binary rts.elf app

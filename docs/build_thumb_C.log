@@ -1,0 +1,425 @@
+$ make --no-print-directory --always-make -j1 CROSS_COMPILE=arm-none-eabi-
+mkdir -p build
+arm-none-eabi-gcc -mcpu=cortex-a8 -mfloat-abi=soft -mno-unaligned-access -mthumb -g -c startup.S -o build/startup.o
+arm-none-eabi-gcc -include include/lwipopts.h -I. -Iinclude -I./drivers_C -I./drivers_C/include -I./soc -I./lwip -I./lwip/src/include -I./lwip/src/include/ipv4 -I./lwip/ports/cpsw/include -I./lwip/ports/cpsw/netif -mcpu=cortex-a8 -mfloat-abi=soft -mno-unaligned-access -std=gnu11 -O2 -g -Wall -Wextra -ffreestanding -fno-builtin -fno-tree-loop-distribute-patterns -fno-stack-protector -fno-pie -fcommon -ffunction-sections -fdata-sections -fno-unwind-tables -fno-asynchronous-unwind-tables -fverbose-asm -mthumb -save-temps=obj -fverbose-asm -MMD -MP -c main.c -o build/main.o
+arm-none-eabi-gcc -include include/lwipopts.h -I. -Iinclude -I./drivers_C -I./drivers_C/include -I./soc -I./lwip -I./lwip/src/include -I./lwip/src/include/ipv4 -I./lwip/ports/cpsw/include -I./lwip/ports/cpsw/netif -mcpu=cortex-a8 -mfloat-abi=soft -mno-unaligned-access -std=gnu11 -O2 -g -Wall -Wextra -ffreestanding -fno-builtin -fno-tree-loop-distribute-patterns -fno-stack-protector -fno-pie -fcommon -ffunction-sections -fdata-sections -fno-unwind-tables -fno-asynchronous-unwind-tables -fverbose-asm -mthumb -save-temps=obj -fverbose-asm -MMD -MP -c platform.c -o build/platform.o
+arm-none-eabi-gcc -include include/lwipopts.h -I. -Iinclude -I./drivers_C -I./drivers_C/include -I./soc -I./lwip -I./lwip/src/include -I./lwip/src/include/ipv4 -I./lwip/ports/cpsw/include -I./lwip/ports/cpsw/netif -mcpu=cortex-a8 -mfloat-abi=soft -mno-unaligned-access -std=gnu11 -O2 -g -Wall -Wextra -ffreestanding -fno-builtin -fno-tree-loop-distribute-patterns -fno-stack-protector -fno-pie -fcommon -ffunction-sections -fdata-sections -fno-unwind-tables -fno-asynchronous-unwind-tables -fverbose-asm -mthumb -save-temps=obj -fverbose-asm -MMD -MP -c runtime.c -o build/runtime.o
+arm-none-eabi-gcc -include include/lwipopts.h -I. -Iinclude -I./drivers_C -I./drivers_C/include -I./soc -I./lwip -I./lwip/src/include -I./lwip/src/include/ipv4 -I./lwip/ports/cpsw/include -I./lwip/ports/cpsw/netif -mcpu=cortex-a8 -mfloat-abi=soft -mno-unaligned-access -std=gnu11 -O2 -g -Wall -Wextra -ffreestanding -fno-builtin -fno-tree-loop-distribute-patterns -fno-stack-protector -fno-pie -fcommon -ffunction-sections -fdata-sections -fno-unwind-tables -fno-asynchronous-unwind-tables -fverbose-asm -mthumb -save-temps=obj -fverbose-asm -MMD -MP -c net_stack.c -o build/net_stack.o
+In file included from net_stack.c:54:
+./lwip/src/core/mem.c: In function 'plug_holes':
+./lwip/src/core/mem.c:239:34: warning: suggest braces around empty body in an 'if' statement [-Wempty-body]
+  239 |   LWIP_ASSERT("plug_holes: mem >= ram", (u8_t *)mem >= ram);
+      |                                  ^
+./lwip/src/core/mem.c:240:45: warning: suggest braces around empty body in an 'if' statement [-Wempty-body]
+  240 |   LWIP_ASSERT("plug_holes: mem < ram_end", (u8_t *)mem < (u8_t *)ram_end);
+      |                                             ^
+./lwip/src/core/mem.c:241:30: warning: suggest braces around empty body in an 'if' statement [-Wempty-body]
+  241 |   LWIP_ASSERT("plug_holes: mem->used == 0", mem->used == 0);
+      |                              ^
+./lwip/src/core/mem.c:244:64: warning: suggest braces around empty body in an 'if' statement [-Wempty-body]
+  244 |   LWIP_ASSERT("plug_holes: mem->next <= MEM_SIZE_ALIGNED", mem->next <= MEM_SIZE_ALIGNED);
+      |                                                                ^
+./lwip/src/core/mem.c: In function 'mem_init':
+./lwip/src/core/mem.c:276:74: warning: suggest braces around empty body in an 'if' statement [-Wempty-body]
+  276 |   LWIP_ASSERT("Sanity check alignment",
+      |                                                                          ^
+./lwip/src/core/mem.c:298:19: warning: suggest braces around empty body in an 'if' statement [-Wempty-body]
+  298 |     LWIP_ASSERT("failed to create mem_mutex", 0);
+      |                   ^
+./lwip/src/core/mem.c: In function 'mem_free':
+./lwip/src/core/mem.c:318:49: warning: suggest braces around empty body in an 'if' statement [-Wempty-body]
+  318 |   LWIP_ASSERT("mem_free: sanity check alignment", (((mem_ptr_t)rmem) & (MEM_ALIGNMENT-1)) == 0);
+      |                                                 ^
+./lwip/src/core/mem.c:320:77: warning: suggest braces around empty body in an 'if' statement [-Wempty-body]
+  320 |   LWIP_ASSERT("mem_free: legal memory", (u8_t *)rmem >= (u8_t *)ram &&
+      |                                                                             ^
+./lwip/src/core/mem.c:337:25: warning: suggest braces around empty body in an 'if' statement [-Wempty-body]
+  337 |   LWIP_ASSERT("mem_free: mem->used", mem->used);
+      |                         ^
+./lwip/src/core/mem.c: In function 'mem_trim':
+./lwip/src/core/mem.c:388:77: warning: suggest braces around empty body in an 'if' statement [-Wempty-body]
+  388 |   LWIP_ASSERT("mem_trim: legal memory", (u8_t *)rmem >= (u8_t *)ram &&
+      |                                                                             ^
+./lwip/src/core/mem.c:406:31: warning: suggest braces around empty body in an 'if' statement [-Wempty-body]
+  406 |   LWIP_ASSERT("mem_trim can only shrink memory", newsize <= size);
+      |                               ^
+./lwip/src/core/mem.c: In function 'mem_malloc':
+./lwip/src/core/mem.c:594:62: warning: suggest braces around empty body in an 'if' statement [-Wempty-body]
+  594 |           LWIP_ASSERT("mem_malloc: !lfree->used", ((lfree == ram_end) || (!lfree->used)));
+      |                                                              ^
+./lwip/src/core/mem.c:598:110: warning: suggest braces around empty body in an 'if' statement [-Wempty-body]
+  598 |         LWIP_ASSERT("mem_malloc: allocated memory not above ram_end.",
+      |                                                                                                              ^
+./lwip/src/core/mem.c:600:92: warning: suggest braces around empty body in an 'if' statement [-Wempty-body]
+  600 |         LWIP_ASSERT("mem_malloc: allocated memory properly aligned.",
+      |                                                                                            ^
+./lwip/src/core/mem.c:602:54: warning: suggest braces around empty body in an 'if' statement [-Wempty-body]
+  602 |         LWIP_ASSERT("mem_malloc: sanity check alignment",
+      |                                                      ^
+In file included from net_stack.c:55:
+./lwip/src/core/memp.c: In function 'memp_malloc':
+./lwip/src/core/memp.c:414:44: warning: suggest braces around empty body in an 'if' statement [-Wempty-body]
+  414 |     LWIP_ASSERT("memp_malloc: memp properly aligned",
+      |                                            ^
+./lwip/src/core/memp.c: In function 'memp_free':
+./lwip/src/core/memp.c:442:41: warning: suggest braces around empty body in an 'if' statement [-Wempty-body]
+  442 |   LWIP_ASSERT("memp_free: mem properly aligned",
+      |                                         ^
+In file included from net_stack.c:56:
+./lwip/src/core/netif.c: In function 'netif_add':
+./lwip/src/core/netif.c:142:5: warning: suggest braces around empty body in an 'if' statement [-Wempty-body]
+  142 |   LWIP_ASSERT("No init function given", init != NULL);
+      |     ^
+In file included from net_stack.c:57:
+./lwip/src/core/pbuf.c: In function 'pbuf_alloc':
+./lwip/src/core/pbuf.c:210:19: warning: suggest braces around empty body in an 'if' statement [-Wempty-body]
+  210 |     LWIP_ASSERT("pbuf_alloc: bad pbuf layer", 0);
+      |                   ^
+./lwip/src/core/pbuf.c:228:50: warning: suggest braces around empty body in an 'if' statement [-Wempty-body]
+  228 |     LWIP_ASSERT("pbuf_alloc: pbuf p->payload properly aligned",
+      |                                                  ^
+./lwip/src/core/pbuf.c:234:135: warning: suggest braces around empty body in an 'if' statement [-Wempty-body]
+  234 |     LWIP_ASSERT("check p->payload + p->len does not overflow pbuf",
+      |                                                                                                                                       ^
+./lwip/src/core/pbuf.c:237:85: warning: suggest braces around empty body in an 'if' statement [-Wempty-body]
+  237 |     LWIP_ASSERT("PBUF_POOL_BUFSIZE must be bigger than MEM_ALIGNMENT",
+      |                                                                                     ^
+./lwip/src/core/pbuf.c:264:36: warning: suggest braces around empty body in an 'if' statement [-Wempty-body]
+  264 |       LWIP_ASSERT("rem_len < max_u16_t", rem_len < 0xffff);
+      |                                    ^
+./lwip/src/core/pbuf.c:269:52: warning: suggest braces around empty body in an 'if' statement [-Wempty-body]
+  269 |       LWIP_ASSERT("pbuf_alloc: pbuf q->payload properly aligned",
+      |                                                    ^
+./lwip/src/core/pbuf.c:271:137: warning: suggest braces around empty body in an 'if' statement [-Wempty-body]
+  271 |       LWIP_ASSERT("check p->payload + p->len does not overflow pbuf",
+      |                                                                                                                                         ^
+./lwip/src/core/pbuf.c:296:50: warning: suggest braces around empty body in an 'if' statement [-Wempty-body]
+  296 |     LWIP_ASSERT("pbuf_alloc: pbuf->payload properly aligned",
+      |                                                  ^
+./lwip/src/core/pbuf.c:318:19: warning: suggest braces around empty body in an 'if' statement [-Wempty-body]
+  318 |     LWIP_ASSERT("pbuf_alloc: erroneous type", 0);
+      |                   ^
+./lwip/src/core/pbuf.c: In function 'pbuf_realloc':
+./lwip/src/core/pbuf.c:413:5: warning: suggest braces around empty body in an 'if' statement [-Wempty-body]
+  413 |   LWIP_ASSERT("pbuf_realloc: p != NULL", p != NULL);
+      |     ^
+./lwip/src/core/pbuf.c:414:105: warning: suggest braces around empty body in an 'if' statement [-Wempty-body]
+  414 |   LWIP_ASSERT("pbuf_realloc: sane p->type", p->type == PBUF_POOL ||
+      |                                                                                                         ^
+./lwip/src/core/pbuf.c:437:31: warning: suggest braces around empty body in an 'if' statement [-Wempty-body]
+  437 |     LWIP_ASSERT("grow < max_u16_t", grow < 0xffff);
+      |                               ^
+./lwip/src/core/pbuf.c:441:7: warning: suggest braces around empty body in an 'if' statement [-Wempty-body]
+  441 |     LWIP_ASSERT("pbuf_realloc: q != NULL", q != NULL);
+      |       ^
+./lwip/src/core/pbuf.c:451:7: warning: suggest braces around empty body in an 'if' statement [-Wempty-body]
+  451 |     LWIP_ASSERT("mem_trim returned q == NULL", q != NULL);
+      |       ^
+./lwip/src/core/pbuf.c: In function 'pbuf_header':
+./lwip/src/core/pbuf.c:494:5: warning: suggest braces around empty body in an 'if' statement [-Wempty-body]
+  494 |   LWIP_ASSERT("p != NULL", p != NULL);
+      |     ^
+./lwip/src/core/pbuf.c:548:19: warning: suggest braces around empty body in an 'if' statement [-Wempty-body]
+  548 |     LWIP_ASSERT("bad pbuf type", 0);
+      |                   ^
+./lwip/src/core/pbuf.c: In function 'pbuf_free':
+./lwip/src/core/pbuf.c:602:7: warning: suggest braces around empty body in an 'if' statement [-Wempty-body]
+  602 |     LWIP_ASSERT("p != NULL", p != NULL);
+      |       ^
+./lwip/src/core/pbuf.c:612:105: warning: suggest braces around empty body in an 'if' statement [-Wempty-body]
+  612 |   LWIP_ASSERT("pbuf_free: sane type",
+      |                                                                                                         ^
+./lwip/src/core/pbuf.c:627:28: warning: suggest braces around empty body in an 'if' statement [-Wempty-body]
+  627 |     LWIP_ASSERT("pbuf_free: p->ref > 0", p->ref > 0);
+      |                            ^
+./lwip/src/core/pbuf.c: In function 'pbuf_cat':
+./lwip/src/core/pbuf.c:735:36: warning: suggest braces around empty body in an 'if' statement [-Wempty-body]
+  735 |   LWIP_ASSERT("p->tot_len == p->len (of last pbuf in chain)", p->tot_len == p->len);
+      |                                    ^
+./lwip/src/core/pbuf.c:736:5: warning: suggest braces around empty body in an 'if' statement [-Wempty-body]
+  736 |   LWIP_ASSERT("p->next == NULL", p->next == NULL);
+      |     ^
+./lwip/src/core/pbuf.c: In function 'pbuf_dechain':
+./lwip/src/core/pbuf.c:789:51: warning: suggest braces around empty body in an 'if' statement [-Wempty-body]
+  789 |     LWIP_ASSERT("p->tot_len == p->len + q->tot_len", q->tot_len == p->tot_len - p->len);
+      |                                                   ^
+./lwip/src/core/pbuf.c:806:36: warning: suggest braces around empty body in an 'if' statement [-Wempty-body]
+  806 |   LWIP_ASSERT("p->tot_len == p->len", p->tot_len == p->len);
+      |                                    ^
+./lwip/src/core/pbuf.c: In function 'pbuf_copy':
+./lwip/src/core/pbuf.c:843:7: warning: suggest braces around empty body in an 'if' statement [-Wempty-body]
+  843 |     LWIP_ASSERT("p_to != NULL", p_to != NULL);
+      |       ^
+./lwip/src/core/pbuf.c:855:40: warning: suggest braces around empty body in an 'if' statement [-Wempty-body]
+  855 |     LWIP_ASSERT("offset_to <= p_to->len", offset_to <= p_to->len);
+      |                                        ^
+./lwip/src/core/pbuf.c:861:44: warning: suggest braces around empty body in an 'if' statement [-Wempty-body]
+  861 |     LWIP_ASSERT("offset_from <= p_from->len", offset_from <= p_from->len);
+      |                                            ^
+./lwip/src/core/pbuf.c: In function 'pbuf_take':
+./lwip/src/core/pbuf.c:959:7: warning: suggest braces around empty body in an 'if' statement [-Wempty-body]
+  959 |     LWIP_ASSERT("pbuf_take: invalid pbuf", p != NULL);
+      |       ^
+./lwip/src/core/pbuf.c:970:58: warning: suggest braces around empty body in an 'if' statement [-Wempty-body]
+  970 |   LWIP_ASSERT("did not copy all data", total_copy_len == 0 && copied_total == len);
+      |                                                          ^
+./lwip/src/core/pbuf.c: In function 'pbuf_coalesce':
+./lwip/src/core/pbuf.c:1000:24: warning: suggest braces around empty body in an 'if' statement [-Wempty-body]
+ 1000 |   LWIP_ASSERT("pbuf_copy failed", err == ERR_OK);
+      |                        ^
+In file included from net_stack.c:58:
+./lwip/src/core/udp.c: In function 'udp_input':
+./lwip/src/core/udp.c:175:45: warning: the comparison will always evaluate as 'false' for the address of 'local_ip' will never be NULL [-Waddress]
+  175 |           ((!broadcast && ip_addr_isany(&pcb->local_ip)) ||
+      |                                             ^~
+In file included from ./lwip/ports/cpsw/include/lwiplib.h:53,
+                 from net_stack.c:47:
+./lwip/src/include/lwip/udp.h:93:13: note: 'local_ip' declared here
+   93 |   IP_PCB;
+      |             ^       
+./lwip/src/core/udp.c:195:31: warning: the comparison will always evaluate as 'false' for the address of 'remote_ip' will never be NULL [-Waddress]
+  195 |           (ip_addr_isany(&pcb->remote_ip) ||
+      |                               ^~
+./lwip/src/include/lwip/udp.h:93:33: note: 'remote_ip' declared here
+   93 |   IP_PCB;
+      |                                 ^        
+./lwip/src/core/udp.c:271:21: warning: suggest braces around empty body in an 'if' statement [-Wempty-body]
+  271 |       LWIP_ASSERT("pbuf_header failed\r\n", 0);
+      |                     ^
+./lwip/src/core/udp.c:346:43: warning: suggest braces around empty body in an 'if' statement [-Wempty-body]
+  346 |         LWIP_ASSERT("p->payload == iphdr", (p->payload == iphdr));
+      |                                           ^
+./lwip/src/core/udp.c: In function 'udp_sendto_if':
+./lwip/src/core/udp.c:536:50: warning: suggest braces around empty body in an 'if' statement [-Wempty-body]
+  536 |   LWIP_ASSERT("check that first pbuf can hold struct udp_hdr",
+      |                                                  ^
+./lwip/src/core/udp.c:554:25: warning: the comparison will always evaluate as 'false' for the address of 'local_ip' will never be NULL [-Waddress]
+  554 |   if (ip_addr_isany(&pcb->local_ip)) {
+      |                         ^~
+./lwip/src/include/lwip/udp.h:93:13: note: 'local_ip' declared here
+   93 |   IP_PCB;
+      |             ^       
+./lwip/src/core/udp.c: In function 'udp_bind':
+./lwip/src/core/udp.c:718:31: warning: suggest braces around empty body in an 'if' statement [-Wempty-body]
+  718 |       LWIP_ASSERT("rebind == 0", rebind == 0);
+      |                               ^
+./lwip/src/core/udp.c:735:33: warning: the comparison will always evaluate as 'false' for the address of 'local_ip' will never be NULL [-Waddress]
+  735 |           (ip_addr_isany(&(ipcb->local_ip)) ||
+      |                                 ^~
+./lwip/src/include/lwip/udp.h:93:13: note: 'local_ip' declared here
+   93 |   IP_PCB;
+      |             ^       
+In file included from net_stack.c:59:
+./lwip/src/core/ipv4/icmp.c: In function 'icmp_input':
+./lwip/src/core/ipv4/icmp.c:152:23: warning: suggest braces around empty body in an 'if' statement [-Wempty-body]
+  152 |         LWIP_ASSERT("icmp_input: moving p->payload to ip header failed\r\n", 0);
+      |                       ^
+./lwip/src/core/ipv4/icmp.c:161:67: warning: suggest braces around empty body in an 'if' statement [-Wempty-body]
+  161 |       LWIP_ASSERT("check that first pbuf can hold struct the ICMP header",
+      |                                                                   ^
+./lwip/src/core/ipv4/icmp.c:165:23: warning: suggest braces around empty body in an 'if' statement [-Wempty-body]
+  165 |         LWIP_ASSERT("icmp_input: copying to new pbuf failed\r\n", 0);
+      |                       ^
+./lwip/src/core/ipv4/icmp.c:171:23: warning: suggest braces around empty body in an 'if' statement [-Wempty-body]
+  171 |         LWIP_ASSERT("icmp_input: restoring original p->payload failed\r\n", 0);
+      |                       ^
+./lwip/src/core/ipv4/icmp.c:181:23: warning: suggest braces around empty body in an 'if' statement [-Wempty-body]
+  181 |         LWIP_ASSERT("icmp_input: restoring original p->payload failed\r\n", 0);
+      |                       ^
+./lwip/src/core/ipv4/icmp.c:214:21: warning: suggest braces around empty body in an 'if' statement [-Wempty-body]
+  214 |       LWIP_ASSERT("Can't move over header in packet", 0);
+      |                     ^
+./lwip/src/core/ipv4/icmp.c: In function 'icmp_send_response':
+./lwip/src/core/ipv4/icmp.c:302:67: warning: suggest braces around empty body in an 'if' statement [-Wempty-body]
+  302 |   LWIP_ASSERT("check that first pbuf can hold icmp message",
+      |                                                                   ^
+./lwip/src/core/ipv4/icmp.c:307:140: warning: the comparison will always evaluate as 'true' for the address of 'src' will never be NULL [-Waddress]
+  307 |   ip_addr_debug_print(ICMP_DEBUG, &(iphdr->src));
+      |                                                                                                                                            ^ 
+In file included from net_stack.c:45:
+./lwip/src/include/ipv4/lwip/ip.h:136:15: note: 'src' declared here
+  136 |   PACK_STRUCT_FIELD(ip_addr_p_t src);
+      |               ^~~
+./lwip/src/core/ipv4/icmp.c:307:62: warning: the comparison will always evaluate as 'true' for the address of 'src' will never be NULL [-Waddress]
+  307 |   ip_addr_debug_print(ICMP_DEBUG, &(iphdr->src));
+      |                                                              ^ 
+./lwip/src/include/ipv4/lwip/ip.h:136:15: note: 'src' declared here
+  136 |   PACK_STRUCT_FIELD(ip_addr_p_t src);
+      |               ^~~
+./lwip/src/core/ipv4/icmp.c:307:62: warning: the comparison will always evaluate as 'true' for the address of 'src' will never be NULL [-Waddress]
+  307 |   ip_addr_debug_print(ICMP_DEBUG, &(iphdr->src));
+      |                                                              ^ 
+./lwip/src/include/ipv4/lwip/ip.h:136:15: note: 'src' declared here
+  136 |   PACK_STRUCT_FIELD(ip_addr_p_t src);
+      |               ^~~
+./lwip/src/core/ipv4/icmp.c:307:62: warning: the comparison will always evaluate as 'true' for the address of 'src' will never be NULL [-Waddress]
+  307 |   ip_addr_debug_print(ICMP_DEBUG, &(iphdr->src));
+      |                                                              ^ 
+./lwip/src/include/ipv4/lwip/ip.h:136:15: note: 'src' declared here
+  136 |   PACK_STRUCT_FIELD(ip_addr_p_t src);
+      |               ^~~
+./lwip/src/core/ipv4/icmp.c:309:141: warning: the comparison will always evaluate as 'true' for the address of 'dest' will never be NULL [-Waddress]
+  309 |   ip_addr_debug_print(ICMP_DEBUG, &(iphdr->dest));
+      |                                                                                                                                             ^ 
+./lwip/src/include/ipv4/lwip/ip.h:137:15: note: 'dest' declared here
+  137 |   PACK_STRUCT_FIELD(ip_addr_p_t dest);
+      |               ^~~~
+./lwip/src/core/ipv4/icmp.c:309:64: warning: the comparison will always evaluate as 'true' for the address of 'dest' will never be NULL [-Waddress]
+  309 |   ip_addr_debug_print(ICMP_DEBUG, &(iphdr->dest));
+      |                                                                ^ 
+./lwip/src/include/ipv4/lwip/ip.h:137:15: note: 'dest' declared here
+  137 |   PACK_STRUCT_FIELD(ip_addr_p_t dest);
+      |               ^~~~
+./lwip/src/core/ipv4/icmp.c:309:64: warning: the comparison will always evaluate as 'true' for the address of 'dest' will never be NULL [-Waddress]
+  309 |   ip_addr_debug_print(ICMP_DEBUG, &(iphdr->dest));
+      |                                                                ^ 
+./lwip/src/include/ipv4/lwip/ip.h:137:15: note: 'dest' declared here
+  137 |   PACK_STRUCT_FIELD(ip_addr_p_t dest);
+      |               ^~~~
+./lwip/src/core/ipv4/icmp.c:309:64: warning: the comparison will always evaluate as 'true' for the address of 'dest' will never be NULL [-Waddress]
+  309 |   ip_addr_debug_print(ICMP_DEBUG, &(iphdr->dest));
+      |                                                                ^ 
+./lwip/src/include/ipv4/lwip/ip.h:137:15: note: 'dest' declared here
+  137 |   PACK_STRUCT_FIELD(ip_addr_p_t dest);
+      |               ^~~~
+In file included from net_stack.c:61:
+./lwip/src/core/ipv4/inet_chksum.c: In function 'inet_chksum_pseudo_partial':
+./lwip/src/core/ipv4/inet_chksum.c:354:37: warning: suggest braces around empty body in an 'if' statement [-Wempty-body]
+  354 |     LWIP_ASSERT("delete me", chksum_len < 0x7fff);
+      |                                     ^
+In file included from net_stack.c:62:
+./lwip/src/core/ipv4/ip.c: In function 'ip_input':
+./lwip/src/core/ipv4/ip.c:341:86: warning: the comparison will always evaluate as 'false' for the address of 'ip_addr' will never be NULL [-Waddress]
+  341 |       if ((netif_is_up(netif)) && (!ip_addr_isany(&(netif->ip_addr)))) {
+      |                                                                                      ^ 
+In file included from net_stack.c:44:
+./lwip/src/include/lwip/netif.h:141:13: note: 'ip_addr' declared here
+  141 |   ip_addr_t ip_addr;
+      |             ^~~~~~~
+./lwip/src/core/ipv4/ip.c: In function 'ip_output_if':
+./lwip/src/core/ipv4/ip.c:599:27: warning: suggest braces around empty body in an 'if' statement [-Wempty-body]
+  599 |   LWIP_ASSERT("p->ref == 1", p->ref == 1);
+      |                           ^
+./lwip/src/core/ipv4/ip.c:643:51: warning: suggest braces around empty body in an 'if' statement [-Wempty-body]
+  643 |     LWIP_ASSERT("check that first pbuf can hold struct ip_hdr",
+      |                                                   ^
+./lwip/src/core/ipv4/ip.c: In function 'ip_output':
+./lwip/src/core/ipv4/ip.c:754:27: warning: suggest braces around empty body in an 'if' statement [-Wempty-body]
+  754 |   LWIP_ASSERT("p->ref == 1", p->ref == 1);
+      |                           ^
+In file included from net_stack.c:63:
+./lwip/src/core/ipv4/ip_addr.c: In function 'ipaddr_aton':
+./lwip/src/core/ipv4/ip_addr.c:243:19: warning: suggest braces around empty body in an 'if' statement [-Wempty-body]
+  243 |     LWIP_ASSERT("unhandled", 0);
+      |                   ^
+In file included from net_stack.c:64:
+./lwip/src/netif/etharp.c: In function 'free_etharp_q':
+./lwip/src/netif/etharp.c:147:5: warning: suggest braces around empty body in an 'if' statement [-Wempty-body]
+  147 |   LWIP_ASSERT("q != NULL", q != NULL);
+      |     ^
+./lwip/src/netif/etharp.c:148:5: warning: suggest braces around empty body in an 'if' statement [-Wempty-body]
+  148 |   LWIP_ASSERT("q->p != NULL", q->p != NULL);
+      |     ^
+./lwip/src/netif/etharp.c:152:8: warning: suggest braces around empty body in an 'if' statement [-Wempty-body]
+  152 |     LWIP_ASSERT("r->p != NULL", (r->p != NULL));
+      |        ^
+./lwip/src/netif/etharp.c: In function 'find_entry':
+./lwip/src/netif/etharp.c:289:81: warning: suggest braces around empty body in an 'if' statement [-Wempty-body]
+  289 |       LWIP_ASSERT("state == ETHARP_STATE_PENDING || state == ETHARP_STATE_STABLE",
+      |                                                                                 ^
+./lwip/src/netif/etharp.c:359:9: warning: suggest braces around empty body in an 'if' statement [-Wempty-body]
+  359 |       LWIP_ASSERT("arp_table[i].q == NULL", arp_table[i].q == NULL);
+      |         ^
+./lwip/src/netif/etharp.c:377:24: warning: suggest braces around empty body in an 'if' statement [-Wempty-body]
+  377 |     LWIP_ASSERT("i < ARP_TABLE_SIZE", i < ARP_TABLE_SIZE);
+      |                        ^
+./lwip/src/netif/etharp.c:381:22: warning: suggest braces around empty body in an 'if' statement [-Wempty-body]
+  381 |   LWIP_ASSERT("i < ARP_TABLE_SIZE", i < ARP_TABLE_SIZE);
+      |                      ^
+./lwip/src/netif/etharp.c:382:56: warning: suggest braces around empty body in an 'if' statement [-Wempty-body]
+  382 |   LWIP_ASSERT("arp_table[i].state == ETHARP_STATE_EMPTY",
+      |                                                        ^
+./lwip/src/netif/etharp.c: In function 'etharp_send_ip':
+./lwip/src/netif/etharp.c:412:40: warning: suggest braces around empty body in an 'if' statement [-Wempty-body]
+  412 |   LWIP_ASSERT("netif->hwaddr_len must be the same as ETHARP_HWADDR_LEN for etharp!",
+      |                                        ^
+./lwip/src/netif/etharp.c: In function 'update_arp_entry':
+./lwip/src/netif/etharp.c:445:38: warning: suggest braces around empty body in an 'if' statement [-Wempty-body]
+  445 |   LWIP_ASSERT("netif->hwaddr_len == ETHARP_HWADDR_LEN", netif->hwaddr_len == ETHARP_HWADDR_LEN);
+      |                                      ^
+./lwip/src/netif/etharp.c: In function 'etharp_find_addr':
+./lwip/src/netif/etharp.c:587:5: warning: suggest braces around empty body in an 'if' statement [-Wempty-body]
+  587 |   LWIP_ASSERT("eth_ret != NULL && ip_ret != NULL",
+      |     ^
+./lwip/src/netif/etharp.c: In function 'etharp_arp_input':
+./lwip/src/netif/etharp.c:728:26: warning: the comparison will always evaluate as 'false' for the address of 'ip_addr' will never be NULL [-Waddress]
+  728 |   if (ip_addr_isany(&netif->ip_addr)) {
+      |                          ^~
+./lwip/src/include/lwip/netif.h:141:13: note: 'ip_addr' declared here
+  141 |   ip_addr_t ip_addr;
+      |             ^~~~~~~
+./lwip/src/netif/etharp.c:764:44: warning: suggest braces around empty body in an 'if' statement [-Wempty-body]
+  764 |       LWIP_ASSERT("netif->hwaddr_len must be the same as ETHARP_HWADDR_LEN for etharp!",
+      |                                            ^
+./lwip/src/netif/etharp.c:788:35: warning: the comparison will always evaluate as 'false' for the address of 'ip_addr' will never be NULL [-Waddress]
+  788 |     } else if (ip_addr_isany(&netif->ip_addr)) {
+      |                                   ^~
+./lwip/src/include/lwip/netif.h:141:13: note: 'ip_addr' declared here
+  141 |   ip_addr_t ip_addr;
+      |             ^~~~~~~
+./lwip/src/netif/etharp.c: In function 'etharp_output':
+./lwip/src/netif/etharp.c:886:28: warning: the comparison will always evaluate as 'false' for the address of 'gw' will never be NULL [-Waddress]
+  886 |         if (!ip_addr_isany(&netif->gw)) {
+      |                            ^~
+./lwip/src/include/lwip/netif.h:143:13: note: 'gw' declared here
+  143 |   ip_addr_t gw;
+      |             ^~
+./lwip/src/netif/etharp.c: In function 'etharp_query':
+./lwip/src/netif/etharp.c:990:109: warning: suggest braces around empty body in an 'if' statement [-Wempty-body]
+  990 |   LWIP_ASSERT("arp_table[i].state == PENDING or STABLE",
+      |                                                                                                             ^
+./lwip/src/netif/etharp.c:1010:5: warning: suggest braces around empty body in an 'if' statement [-Wempty-body]
+ 1010 |   LWIP_ASSERT("q != NULL", q != NULL);
+      |     ^
+./lwip/src/netif/etharp.c:1027:60: warning: suggest braces around empty body in an 'if' statement [-Wempty-body]
+ 1027 |       LWIP_ASSERT("no packet queues allowed!", (p->len != p->tot_len) || (p->next == 0));
+      |                                                            ^
+./lwip/src/netif/etharp.c: In function 'etharp_raw':
+./lwip/src/netif/etharp.c:1139:43: warning: suggest braces around empty body in an 'if' statement [-Wempty-body]
+ 1139 |   LWIP_ASSERT("check that first pbuf can hold struct etharp_hdr",
+      |                                           ^
+./lwip/src/netif/etharp.c:1147:40: warning: suggest braces around empty body in an 'if' statement [-Wempty-body]
+ 1147 |   LWIP_ASSERT("netif->hwaddr_len must be the same as ETHARP_HWADDR_LEN for etharp!",
+      |                                        ^
+./lwip/src/netif/etharp.c: In function 'ethernet_input':
+./lwip/src/netif/etharp.c:1278:23: warning: suggest braces around empty body in an 'if' statement [-Wempty-body]
+ 1278 |         LWIP_ASSERT("Can't move over header in packet", 0);
+      |                       ^
+./lwip/src/core/pbuf.c: In function 'pbuf_alloc':
+./lwip/src/core/pbuf.c:197:12: warning: this statement may fall through [-Wimplicit-fallthrough=]
+  197 |     offset += PBUF_TRANSPORT_HLEN;
+      |     ~~~~~~~^~~~~
+./lwip/src/core/pbuf.c:199:3: note: here
+  199 |   case PBUF_IP:
+      |   ^~~~
+./lwip/src/core/pbuf.c:201:12: warning: this statement may fall through [-Wimplicit-fallthrough=]
+  201 |     offset += PBUF_IP_HLEN;
+      |     ~~~~~~~^~~~~
+./lwip/src/core/pbuf.c:203:3: note: here
+  203 |   case PBUF_LINK:
+      |   ^~~~
+arm-none-eabi-gcc -mcpu=cortex-a8 -mfloat-abi=soft -mno-unaligned-access -mthumb -g -c drivers/eth.s -o build/eth.o
+arm-none-eabi-gcc -include include/lwipopts.h -I. -Iinclude -I./drivers_C -I./drivers_C/include -I./soc -I./lwip -I./lwip/src/include -I./lwip/src/include/ipv4 -I./lwip/ports/cpsw/include -I./lwip/ports/cpsw/netif -mcpu=cortex-a8 -mfloat-abi=soft -mno-unaligned-access -std=gnu11 -O2 -g -Wall -Wextra -ffreestanding -fno-builtin -fno-tree-loop-distribute-patterns -fno-stack-protector -fno-pie -fcommon -ffunction-sections -fdata-sections -fno-unwind-tables -fno-asynchronous-unwind-tables -fverbose-asm -mthumb -save-temps=obj -fverbose-asm -MMD -MP -c drivers_C/eth_hwif.c -o build/eth_hwif.o
+drivers_C/eth_hwif.c: In function 'CPSWSoftwareIdleDisable':
+drivers_C/eth_hwif.c:820:66: warning: unused parameter 'portNum' [-Wunused-parameter]
+  820 | void CPSWSoftwareIdleDisable(unsigned int baseAddr, unsigned int portNum)
+      |                                                     ~~~~~~~~~~~~~^~~~~~~
+arm-none-eabi-gcc -include include/lwipopts.h -I. -Iinclude -I./drivers_C -I./drivers_C/include -I./soc -I./lwip -I./lwip/src/include -I./lwip/src/include/ipv4 -I./lwip/ports/cpsw/include -I./lwip/ports/cpsw/netif -mcpu=cortex-a8 -mfloat-abi=soft -mno-unaligned-access -std=gnu11 -O2 -g -Wall -Wextra -ffreestanding -fno-builtin -fno-tree-loop-distribute-patterns -fno-stack-protector -fno-pie -fcommon -ffunction-sections -fdata-sections -fno-unwind-tables -fno-asynchronous-unwind-tables -fverbose-asm -mthumb -save-temps=obj -fverbose-asm -MMD -MP -c mdio_min.c -o build/mdio_min.o
+arm-none-eabi-gcc -include include/lwipopts.h -I. -Iinclude -I./drivers_C -I./drivers_C/include -I./soc -I./lwip -I./lwip/src/include -I./lwip/src/include/ipv4 -I./lwip/ports/cpsw/include -I./lwip/ports/cpsw/netif -mcpu=cortex-a8 -mfloat-abi=soft -mno-unaligned-access -std=gnu11 -O2 -g -Wall -Wextra -ffreestanding -fno-builtin -fno-tree-loop-distribute-patterns -fno-stack-protector -fno-pie -fcommon -ffunction-sections -fdata-sections -fno-unwind-tables -fno-asynchronous-unwind-tables -fverbose-asm -mthumb -save-temps=obj -fverbose-asm -MMD -MP -c phy_min.c -o build/phy_min.o
+arm-none-eabi-gcc -mcpu=cortex-a8 -mfloat-abi=soft -mno-unaligned-access -nostdlib -nostartfiles -static -Wl,--build-id=none,--gc-sections,-T,linker.ld,-Map,rts.map -mthumb -o rts.elf build/startup.o build/main.o build/platform.o build/runtime.o build/net_stack.o build/eth.o build/eth_hwif.o build/mdio_min.o build/phy_min.o -lgcc
+/usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/bin/ld: warning: _dvmd_tls.o: missing .note.GNU-stack section implies executable stack
+/usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/bin/ld: NOTE: This behaviour is deprecated and will be removed in a future version of the linker
+arm-none-eabi-size rts.elf
+   text	   data	    bss	    dec	    hex	filename
+  15588	      4	 165000	 180592	  2c170	rts.elf
+arm-none-eabi-objcopy -O binary rts.elf app

@@ -1,0 +1,7 @@
+THUMB gerado dos C:
+   text	   data	    bss	    dec	    hex	filename
+  15588	      4	 165000	 180592	  2c170	rts.elf
+
+THUMB de asm/:
+   text	   data	    bss	    dec	    hex	filename
+  15588	      4	 165000	 180592	  2c170	rts.elf
